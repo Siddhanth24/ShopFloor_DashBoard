@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopFloor Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="summary-bar">
+        <div class="summary-items">
+          <div class="summary-item">
+            <span class="label">Date:</span>
+            <span id="current-date">--</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Shift:</span>
+            <select class="summary-select">
+              <option>D/S</option>
+              <option>N/S</option>
+              <option>G/S</option>
+            </select>
+          </div>
+          <div class="summary-item">
+            <span class="label">Operator:</span>
+            <select class="summary-select">
+              <option>John Smith</option>
+              <option>Priya Patel</option>
+              <option>Marco Diaz</option>
+            </select>
+          </div>
+          <div class="summary-item">
+            <span class="label">Machine:</span>
+            <select class="summary-select">
+              <option>HPDC-03</option>
+              <option>HPDC-05</option>
+              <option>HPDC-07</option>
+            </select>
+          </div>
+          <div class="summary-item">
+            <span class="label">Product:</span>
+            <select class="summary-select">
+              <option>Part A123</option>
+              <option>Part B247</option>
+              <option>Part C412</option>
+            </select>
+          </div>
+          <div class="summary-item">
+            <span class="label">Die:</span>
+            <select class="summary-select">
+              <option>D-45</option>
+              <option>D-52</option>
+              <option>D-61</option>
+            </select>
+          </div>
+          <div class="summary-item"><span class="label">Saved:</span> 10:32 AM</div>
+        </div>
+        <button class="primary-btn">Submit Report</button>
+      </header>
+
+      <main class="content-grid">
+        <section class="card">
+          <div class="card-header">
+            <h2>Downtime Events</h2>
+          </div>
+          <div class="card-body">
+            <div class="toolbar">
+              <div class="filter">
+                <span>Filter by:</span>
+                <select>
+                  <option>All Owners</option>
+                  <option>Production</option>
+                  <option>Maintenance</option>
+                  <option>Tooling</option>
+                </select>
+              </div>
+              <input class="search-input" type="search" placeholder="Search..." />
+              <button class="secondary-btn" id="add-downtime">+ Add Downtime</button>
+            </div>
+
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Start Time</th>
+                  <th>End Time</th>
+                  <th>Reason</th>
+                  <th>Owner</th>
+                  <th>Notes</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="downtime-body">
+                <tr>
+                  <td>07:00</td>
+                  <td>07:45</td>
+                  <td>Robot Fault</td>
+                  <td>Maintenance</td>
+                  <td>Sensor Error</td>
+                  <td class="actions">
+                    <button class="ghost-btn">Edit</button>
+                    <button class="ghost-btn danger">Delete</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>10:15</td>
+                  <td>11:00</td>
+                  <td>Vacuum Blocked</td>
+                  <td>Production</td>
+                  <td>Vac Blocked</td>
+                  <td class="actions">
+                    <button class="ghost-btn">Edit</button>
+                    <button class="ghost-btn danger">Delete</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>12:30</td>
+                  <td>13:00</td>
+                  <td>Die Change</td>
+                  <td>Tooling</td>
+                  <td>Die Swap</td>
+                  <td class="actions">
+                    <button class="ghost-btn">Edit</button>
+                    <button class="ghost-btn danger">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card-header subheader">
+            <h3>Additional Information</h3>
+          </div>
+          <div class="card-body additional-info">
+            <div class="info-row">
+              <label>Start Shots:</label>
+              <input type="text" value="12000" />
+              <label>Stop Shots:</label>
+              <input type="text" value="12450" />
+            </div>
+            <div class="info-row">
+              <label>Broken Core Pin:</label>
+              <select>
+                <option>No</option>
+                <option>Yes</option>
+                <option>Inspect</option>
+              </select>
+            </div>
+            <div class="info-row full-width">
+              <label>Shift Comments:</label>
+              <textarea rows="3" placeholder="Add notes..."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Reject Entry</h2>
+          </div>
+          <div class="card-body">
+            <div class="toolbar">
+              <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input class="search-input" type="search" placeholder="Search defect..." />
+              </div>
+            </div>
+
+            <table class="table compact">
+              <thead>
+                <tr>
+                  <th>Defect</th>
+                  <th class="center">Count</th>
+                  <th class="center">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Drag</td>
+                  <td class="center"><span class="count">1</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Crack</td>
+                  <td class="center"><span class="count">3</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Leak</td>
+                  <td class="center"><span class="count">5</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Warmup</td>
+                  <td class="center"><span class="count">2</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Trim Damage</td>
+                  <td class="center"><span class="count">1</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Robot Damage</td>
+                  <td class="center"><span class="count">0</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Misrun</td>
+                  <td class="center"><span class="count">0</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Gate Break</td>
+                  <td class="center"><span class="count">0</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Blister</td>
+                  <td class="center"><span class="count">0</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Broken Biscuit</td>
+                  <td class="center"><span class="count">7</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Short Biscuit</td>
+                  <td class="center"><span class="count">0</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Porosity</td>
+                  <td class="center"><span class="count">7</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Chipping</td>
+                  <td class="center"><span class="count">0</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Distortion</td>
+                  <td class="center"><span class="count">0</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Soldering</td>
+                  <td class="center"><span class="count">0</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>VisiTrak</td>
+                  <td class="center"><span class="count">0</span></td>
+                  <td class="center">
+                    <div class="stepper">
+                      <button data-action="decrease">-</button>
+                      <button data-action="increase">+</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <button class="secondary-btn full-width">+ Add Custom Defect</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>
+      const dateTarget = document.getElementById("current-date");
+      if (dateTarget) {
+        const now = new Date();
+        dateTarget.textContent = now.toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+      }
+
+      document.querySelectorAll(".stepper button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const row = button.closest("tr");
+          const countEl = row?.querySelector(".count");
+          if (!countEl) return;
+
+          const current = Number.parseInt(countEl.textContent, 10) || 0;
+          const action = button.dataset.action;
+          const next =
+            action === "increase" ? current + 1 : Math.max(0, current - 1);
+          countEl.textContent = `${next}`;
+        });
+      });
+
+      const downtimeBody = document.getElementById("downtime-body");
+      const addDowntimeButton = document.getElementById("add-downtime");
+
+      if (downtimeBody && addDowntimeButton) {
+        addDowntimeButton.addEventListener("click", () => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td><input class="table-input" type="time" value="07:00" /></td>
+            <td><input class="table-input" type="time" value="07:30" /></td>
+            <td><input class="table-input" type="text" placeholder="Reason" /></td>
+            <td>
+              <select class="table-input">
+                <option>Production</option>
+                <option>Maintenance</option>
+                <option>Tooling</option>
+              </select>
+            </td>
+            <td><input class="table-input" type="text" placeholder="Notes" /></td>
+            <td class="actions">
+              <button class="ghost-btn">Edit</button>
+              <button class="ghost-btn danger">Delete</button>
+            </td>
+          `;
+          downtimeBody.appendChild(row);
+        });
+      }
+    </script>
+  </body>
+</html>
